@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            background: #fff;
+            color: #202733;
+        }
+
+        .container {
+            width: 85%;
+            margin: auto;
+        }
+
+        
+        .modal-overlay {
+            transition: opacity 0.3s ease;
+        }
+        .modal-content {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+        }
+        .hidden-modal {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .hidden-modal .modal-content {
+            transform: scale(0.8) translateY(20px);
+            opacity: 0;
+        }
+        .custom-dropdown {
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+       
+        .title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-top: 35px;
+            margin-bottom: 70px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+        }
+
+        .feature img {
+            width: 42px;
+            height: 42px;
+            margin-bottom: 22px;
+            opacity: .65;
+        }
+
+        .feature h3 {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .feature p {
+            font-size: 17px;
+            line-height: 1.5;
+            color: #343b45;
+        }
+
+        
+        .bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 120px;
+            margin-bottom: 100px;
+        }
+
+        .illustration {
+            width: 48%;
+            height: 300px;
+            position: relative;
+        }
+
+        .coin {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btc {
+            width: 80px;
+            height: 80px;
+            background: #f6a24b;
+            left: 80px;
+            top: 50px;
+            font-size: 45px;
+            font-weight: bold;
+        }
+
+        .eth {
+            width: 65px;
+            height: 65px;
+            left: 230px;
+            top: 20px;
+            background: #999; 
+        }
+
+        .line {
+            position: absolute;
+            width: 300px;
+            height: 100px;
+            border-bottom: 2px solid #111;
+            border-radius: 50%;
+            left: 160px;
+            top: 120px;
+        }
+
+        .illustration-cards {
+            position: absolute;
+            left: 400px;
+            top: 15px;
+        }
+
+        .illustration-card {
+            width: 18px;
+            height: 45px;
+            background: #1967ff;
+            border: 2px solid #003bbd;
+            display: inline-block;
+            margin: 8px;
+        }
+
+        .bottom-content { 
+            width: 45%;
+        }
+
+        .bottom-content h1 {
+            font-size: 38px;
+            line-height: 1.15;
+            font-weight: 800;
+            color: #122033;
+            margin-bottom: 35px;
+        }
+
+        .bottom-content p {
+            font-size: 17px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        
+        .launch-section {
+            width: 100%;
+            min-height: 470px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-left: 8.5%;
+            position: relative;
+            background: #fff;
+        }
+
+        .launch-content { 
+            width: 45%;
+            z-index: 2;
+        }
+
+        .launch-content h1 {
+            font-size: 38px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #06213c;
+            margin-bottom: 42px;
+            letter-spacing: -1px;
+        }
+
+        .launch-content p {
+            width: 100%; 
+            max-width: 620px;
+            font-size: 17px;
+            line-height: 1.45;
+            color: #111;
+        }
+
+        .image-area {
+            position: absolute;
+            right: 6%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 550px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .crypto-section {
+            width: 100%;
+            overflow: hidden;
+            padding: 80px 0; 
+            background: #172943; 
+        }
+
+        .crypto-title { 
+            text-align: center;
+            color: #9fb0c8;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 32px;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+        }
+
+        .slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .track {
+            display: flex;
+            gap: 55px;
+            width: max-content;
+            animation: move 25s linear infinite;
+        }
+
+        .track:hover {
+            animation-play-state: paused;
+        }
+
+        .slider-coin { 
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f1f3f7;
+            font-size: 22px;
+            font-weight: 700;
+            white-space: nowrap;
+            opacity: .9;
+        }
+
+        .icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #dce4ef;
+            color: #172943;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .second {
+            margin-top: 45px;
+            animation-duration: 30s;
+            animation-direction: reverse;
+        }
+
+        @keyframes move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .fade {
+            opacity: .4;
+            
+
+        }
+
+      
+        .contact-section {
+            width: 85%;
+            margin: 100px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            
+        }
+
+        .contact-left {
+            width: 50%;
+            
+        }
+
+        .contact-left h1 {
+            font-size: 44px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 45px;
+            color: #06213c;
+        }
+
+        .contact-left p {
+            font-size: 18px;
+            line-height: 1.4;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .contact-card {
+            background: white;
+            color: #333;
+            width: 45%;
+            padding: 28px 18px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .contact-card h2 {
+            font-size: 18px;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+
+        .contact-card label {
+            display: block;
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .contact-card input,
+        .contact-card select,
+        .contact-card textarea {
+            width: 100%;
+            border: 1px solid #d9e0e8;
+            background: #f1f6fc;
+            border-radius: 6px;
+            padding: 11px;
+            font-size: 15px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .contact-card .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .contact-card .row div {
+            width: 50%;
+        }
+
+        .contact-card textarea {
+            height: 75px;
+            resize: none;
+        }
+
+        .contact-card .check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            margin: 10px 0 15px;
+        }
+
+        .contact-card .check input {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+        }
+
+        .contact-card button {
+            width: 100%;
+            height: 42px;
+            border: 0;
+            border-radius: 6px;
+            background: #1967ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .contact-card button:hover {
+            background: #0046c7;
+        }
+
+        .thanks-message {
+            display: none;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .check-circle {
+            width: 50px;
+            height: 50px;
+            background: #1295ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            font-weight: bold;
+        }
+
+        .thanks-message h1 {
+            color: #222;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .thanks-message p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+      
+        .main-footer {
+            border-top: 1px solid #eee;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            width: 85%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer-logo {
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #06213c;
+        }
+
+        .footer-logo span {
+            background: #1967ff;
+            color: white;
+            padding: 6px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .footer-links a, .footer-links span {
+            color: #666;
+            text-decoration: none;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: #1967ff;
+        }
+
+        
+        @media (max-width: 900px) {
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+            .bottom {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .illustration, .bottom-content, .launch-content {
+                width: 100%;
+            }
+            .launch-section {
+                padding: 50px 30px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .launch-content h1 {
+                font-size: 32px;
+            }
+            .image-area {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                width: 100%;
+                height: 300px;
+                margin-top: 40px;
+            }
+            .contact-section {
+                flex-direction: column;
+            }
+            .contact-left, .contact-card {
+                width: 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- HEADER -->
+    <header class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between relative z-20">
+        <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='index.html'">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">B</div>
+            <span class="font-semibold text-lg tracking-tight">BTSE Enterprise Solutions</span>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8">
+            <div class="relative">
+                <button id="solutionsBtn" class="flex items-center text-gray-600 hover:text-gray-900 font-medium">
+                    Solutions
+                    <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </button>
+                <ul class="custom-dropdown nav-dropdown hidden absolute left-0 mt-2 w-48 bg-white shadow-lg rounded-lg border border-gray-100 py-2" id="solutionsMenu">
+                    <li class="dropdown-item hover:bg-gray-50"><a href="exchange.html" class="block w-full text-gray-700 px-4 py-2">Exchange</a></li>
+                    <li class="dropdown-item hover:bg-gray-50"><a href="broker.html" class="block w-full text-gray-700 px-4 py-2">Broker</a></li>
+                    <li class="dropdown-item hover:bg-gray-50"><a href="payments.html" class="block w-full text-gray-700 px-4 py-2">Payments</a></li>
+                    <li class="dropdown-item hover:bg-gray-50"><a href="cards.html" class="block w-full text-gray-700 px-4 py-2">Cards</a></li>
+                    <li class="dropdown-item hover:bg-gray-50"><a href="wallet.html" class="block w-full text-gray-700 px-4 py-2">Wallet</a></li>
+                </ul>
+            </div>
+            <a href="#" class="text-gray-600 hover:text-gray-900 font-medium">Products</a>
+            <a href="#" class="text-gray-600 hover:text-gray-900 font-medium">Resources</a>
+            <a href="#" class="text-gray-600 hover:text-gray-900 font-medium">Company</a>
+            <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-medium transition shadow-sm">
+                Request a Demo
+            </button>
+        </nav>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between">
+        <div class="md:w-1/2 mb-10 md:mb-0 pr-0 md:pr-10">
+            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-gray-900">
+                Launch a <br>Digital Asset <br>Exchange
+            </h1>
+            <p class="text-lg text-gray-500 mb-8 max-w-md">
+                Build your digital asset exchange with our flexible white-label solution, leveraging our secure infrastructure, technology, liquidity, and scalability.
+            </p>
+            <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold transition shadow-md text-lg">
+                Request a Demo
+            </button>
+        </div>
+
+        <div class="md:w-1/2 flex justify-center">
+            <img src="https://framerusercontent.com/images/0b2FaQUdpwr2WitNkVVmX23qr0.svg?width=1428&height=1095" alt="Exchange Illustration" class="max-w-full h-auto rounded-2xl shadow-xl object-cover">
+        </div>
+    </section>
+
+    <div id="modalOverlay" class="modal-overlay hidden-modal fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-2xl relative overflow-hidden">
+            <form id="demoForm" class="p-8">
+                <h2 class="text-2xl font-bold mb-6 text-gray-900">Request a demo</h2>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">I'm interested in</label>
+                    <select class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                        <option>Exchange</option>
+                        <option>Broker</option>
+                        <option>Payments</option>
+                        <option>Cards</option>
+                        <option>Wallet</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <input type="text" required placeholder="First Name" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                    <input type="text" required placeholder="Last Name" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                </div>
+
+                <div class="mb-4">
+                    <input type="text" required placeholder="Telegram ID (@username)" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                </div>
+
+                <div class="mb-4">
+                    <input type="email" required placeholder="Work Email (jane@company.com)" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none">
+                </div>
+
+                <div class="mb-4">
+                    <textarea required placeholder="Message (How can we help you?)" rows="3" class="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none resize-none"></textarea>
+                </div>
+
+                <div class="flex items-start mb-6">
+                    <input type="checkbox" required id="marketing" class="mt-1 mr-2">
+                    <label for="marketing" class="text-sm text-gray-500">I agree to receive future marketing communications from BTSE.</label>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-lg font-semibold transition">
+                    Send Request
+                </button>
+            </form>
+
+            <div id="successMessage" class="hidden p-8 text-center flex flex-col justify-center items-center h-full min-h-[500px]">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold mb-4 text-gray-900">Thank you</h2>
+                <p class="text-gray-500 mb-8 max-w-xs">We've received your request and will be in touch shortly.</p>
+                <a href="index.html" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition">
+                    BTSE
+                </a>
+            </div>
+
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-full flex items-center justify-center transition z-10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- KEY FEATURES -->
+    <div class="container">
+        <h1 class="title">Key features</h1>
+
+        <div class="features">
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/256/10728/10728676.png" alt="Orderbook">
+                <h3>All-in-one orderbook</h3>
+                <p>Combining data for all trading pairs for the best prices and liquidity.</p>
+            </div>
+
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/256/4671/4671166.png" alt="UI">
+                <h3>Customizable user<br>interfaces</h3>
+                <p>Differentiate your brand.</p>
+            </div>
+
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/256/3933/3933943.png" style="width:42px; height:42px;" alt="Liquidity">
+                <h3>Global liquidity pool</h3>
+                <p>Fast execution, better pricing and reduced slippage.</p>
+            </div>
+
+            <div class="feature">
+                <img src="https://cdn-icons-png.flaticon.com/256/3135/3135715.png" alt="High-frequency">
+                <h3>High-frequency trading</h3>
+                <p>Process over 1.5 million order requests per second, end-to-end per market.</p>
+            </div>
+        </div>
+
+      
+        <div class="bottom">
+            <div class="illustration">
+                <div class="coin btc">₿</div>
+                <div class="coin eth">◇</div>
+                <div class="line"></div>
+                <div class="illustration-cards">
+                    <span class="illustration-card"></span>
+                    <span class="illustration-card" style="height:65px"></span>
+                    <span class="illustration-card" style="height:90px"></span>
+                </div>
+            </div>
+
+            <div class="bottom-content">
+                <h1>Offer 250+ Cryptocurrencies<br>and 100+ Perpetual Futures</h1>
+                <p>Our global network of market makers ensure strong liquidity, fast execution, and minimal slippage.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="launch-section">
+        <div class="launch-content">
+            <h1>Launch in as Little as 7 Days</h1>
+            <p>Build and launch turnkey exchange platforms within just seven days or work with our dedicated account management team to customize your own.</p>
+        </div>
+
+        <div class="image-area">
+            <img src="https://framerusercontent.com/images/aoag73G8tabiAhOgTFz5gjl08eg.svg?width=1383&height=921" alt="Launch Illustration">
+        </div>
+    </section>
+
+    <section class="crypto-section">
+        <div class="crypto-title">
+            OVER 200 CRYPTOCURRENCIES.<br>
+            100+ PERPETUAL FUTURES AVAILABLE FOR TRADING.
+        </div>
+
+        <div class="slider">
+            <div class="track">
+                <div class="slider-coin fade"><div class="icon">A</div>ADA</div>
+                <div class="slider-coin"><div class="icon">TR</div>TRX</div>
+                <div class="slider-coin"><div class="icon">⬡</div>LINK</div>
+                <div class="slider-coin"><div class="icon">S</div>SUI</div>
+                <div class="slider-coin"><div class="icon">≋</div>SOL</div>
+                <div class="slider-coin"><div class="icon">A</div>AVAX</div>
+                <div class="slider-coin"><div class="icon">Ł</div>LTC</div>
+                <div class="slider-coin"><div class="icon">₿</div>BTC</div>
+                <div class="slider-coin fade"><div class="icon">♦</div>ETH</div>
+
+               
+                <div class="slider-coin fade"><div class="icon">A</div>ADA</div>
+                <div class="slider-coin"><div class="icon">TR</div>TRX</div>
+                <div class="slider-coin"><div class="icon">⬡</div>LINK</div>
+                <div class="slider-coin"><div class="icon">S</div>SUI</div>
+                <div class="slider-coin"><div class="icon">≋</div>SOL</div>
+                <div class="slider-coin"><div class="icon">A</div>AVAX</div>
+                <div class="slider-coin"><div class="icon">Ł</div>LTC</div>
+                <div class="slider-coin"><div class="icon">₿</div>BTC</div>
+                <div class="slider-coin"><div class="icon">♦</div>ETH</div>
+            </div>
+        </div>
+
+        <div class="slider">
+            <div class="track second">
+                <div class="slider-coin fade"><div class="icon">T</div>TON</div>
+                <div class="slider-coin"><div class="icon">🐺</div>SHIB</div>
+                <div class="slider-coin"><div class="icon">🦄</div>UNI</div>
+                <div class="slider-coin"><div class="icon">●</div>DOT</div>
+                <div class="slider-coin"><div class="icon">M</div>XMR</div>
+                <div class="slider-coin"><div class="icon">A</div>AAVE</div>
+                <div class="slider-coin"><div class="icon">N</div>NEAR</div>
+                <div class="slider-coin fade"><div class="icon">A</div>APT</div>
+
+                <div class="slider-coin fade"><div class="icon">T</div>TON</div>
+                <div class="slider-coin"><div class="icon">🐺</div>SHIB</div>
+                <div class="slider-coin"><div class="icon">🦄</div>UNI</div>
+                <div class="slider-coin"><div class="icon">●</div>DOT</div>
+                <div class="slider-coin"><div class="icon">M</div>XMR</div>
+                <div class="slider-coin"><div class="icon">A</div>AAVE</div>
+                <div class="slider-coin"><div class="icon">N</div>NEAR</div>
+                <div class="slider-coin"><div class="icon">A</div>APT</div>
+            </div>
+        </div>
+    </section>
+
+ 
+    <div class="contact-section">
+        <div class="contact-left">
+            <h1>
+                See how BTSE Solutions can<br>
+                transform your business.
+            </h1>
+            <p>
+                One simple step is all it takes to launch your digital asset business.<br>
+                Fill out the form on the right and we’ll be in touch fast.
+            </p>
+        </div>
+
+        <div class="contact-card">
+            <div id="formBox">
+                <h2>Request a demo</h2>
+                <label>I'm interested in</label>
+                <select>
+                    <option value="">Select one</option>
+                    <option>Exchange</option>
+                    <option>Wallet</option>
+                    <option>Cards</option>
+                    <option>Broker Api</option>
+                    <option>Crypto Payment</option>
+                    <option>Custom Solutions</option>
+                </select>
+
+                <div class="row">
+                    <div>
+                        <label>First Name</label>
+                        <input placeholder="Jane">
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input placeholder="Doe">
+                    </div>
+                </div>
+
+                <label>Telegram ID</label>
+                <input placeholder="@username">
+
+                <label>Work Email</label>
+                <input placeholder="jane@company.com">
+
+                <label>Message</label>
+                <textarea placeholder="How can we help you?"></textarea>
+
+                <div class="check">
+                    <input type="checkbox">
+                    <span>I agree to receive future marketing communications from BTSE.</span>
+                </div>
+
+                <button type="button" onclick="sendForm()">Send Request</button>
+            </div>
+
+            <div class="thanks-message" id="thanks">
+                <div class="check-circle">✓</div>
+                <h1>Thank you!</h1>
+                <p>We've received your request and will be in touch shortly.</p>
+            </div>
+        </div>
+    </div>
+
+  
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-logo" onclick="goTop()">
+                <span>BTSE</span> Enterprise Solutions
+            </div>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/lixxie08_pg?igsh=MTZkdHAyMmZ6eXNrag==" target="_blank">Instagram</a>
+                <span>Status</span>
+                <span>Privacy policy</span>
+                <span>Terms & Conditions</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.remove('hidden-modal');
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modalOverlay');
+            overlay.classList.add('hidden-modal');
+            document.body.style.overflow = 'auto'; 
+            
+            setTimeout(() => {
+                document.getElementById('demoForm').classList.remove('hidden');
+                document.getElementById('successMessage').classList.add('hidden');
+                document.getElementById('demoForm').reset();
+            }, 300);
+        }
+
+        document.getElementById('demoForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            this.classList.add('hidden');
+            document.getElementById('successMessage').classList.remove('hidden');
+        });
+
+        const solutionsBtn = document.getElementById('solutionsBtn');
+        const solutionsMenu = document.getElementById('solutionsMenu');
+
+        solutionsBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            solutionsMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!solutionsMenu.contains(e.target) && !solutionsBtn.contains(e.target)) {
+                solutionsMenu.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function sendForm(){
+            let inputs = document.querySelectorAll("#formBox input,#formBox textarea,#formBox select");
+            let empty = false;
+
+            inputs.forEach(i => {
+                if(i.type !== "checkbox" && i.value.trim() === "") {
+                    empty = true;
+                }
+            });
+
+            let agree = document.querySelector(".check input");
+
+            if(empty) {
+                alert("Please fill all fields");
+                return;
+            }
+
+            if(!agree.checked) {
+                alert("Please accept marketing communications");
+                return;
+            }
+
+            document.getElementById("formBox").style.display = "none";
+            document.getElementById("thanks").style.display = "block";
+        }
+
+        function goTop(){
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+    </script>
+</body>
+</html>

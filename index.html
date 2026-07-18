@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111827;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; }
+
+.bg-gradient {
+    background: linear-gradient(135deg, #ffffff 0%, #f7f7f8 100%);
+}
+
+.text-muted { color: #6b7280; }
+.text-dark { color: #111827; }
+
+
+.input-field {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: #ffffff;
+    color: #111827;
+    font-family: 'Inter', sans-serif;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #111827;
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+}
+
+.input-field::placeholder { color: #9ca3af; }
+
+.custom-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-5px);
+    transition: all 0.2s ease-out;
+    padding: 6px;
+}
+
+.custom-dropdown.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #374151;
+    transition: background 0.15s;
+    list-style: none;
+}
+
+.dropdown-item:hover { background: #f3f4f6; }
+.nav-dropdown { min-width: 220px; }
+
+
+.modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(17, 24, 39, 0.5);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+    padding: 20px;
+}
+
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.95);
+    transition: transform 0.3s;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.modal-overlay.open .modal-content { transform: scale(1); }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-fade-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+
+.container-x { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+.stat-card { border-left: 1px solid #e5e7eb; padding-left: 24px; }
+.stat-card:first-child { border-left: none; padding-left: 0; }
+
+@media (max-width: 768px) {
+    .stat-card { border-left: none; padding-left: 0; border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 20px; }
+    .stat-card:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+}
+
+button, .trigger-btn { cursor: pointer; }
+
+
+.container {
+    max-width: 1200px; 
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.title {
+    text-align: center;
+    font-size: 45px;
+    font-weight: 700;
+    color: #0d1833;
+    margin-bottom: 50px;
+}
+
+.cards {
+    display: grid;
+  
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #eef4fc;
+    border-radius: 20px;
+    padding: 20px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #111827;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #444;
+}
+
+
+.box {
+    width: 100%;
+    background: #131B29;
+    padding: 60px 20px; 
+}
+
+.box h1 {
+    text-align: center;
+    color: #fff;
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+.faq {
+    max-width: 900px; 
+    width: 100%;
+    margin: 15px auto;
+}
+
+.faq-btn {
+    width: 100%;
+    background: #1f2937;
+    color: #fff;
+    border: 1px solid #3b4454;
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.icon {
+    font-size: 30px;
+    transition: .3s;
+}
+
+.faq-content {
+    background: #1f2937;
+    color: #d1d5db;
+    border: 1px solid #3b4454;
+    border-top: none;
+    border-radius: 0 0 15px 15px;
+    max-height: 0;
+    overflow: hidden;
+    transition: .4s;
+    padding: 0 20px;
+}
+
+.faq-content p { margin: 15px 0; }
+
+.faq.active .faq-btn {
+    border-bottom-left-radius: 0; 
+    border-bottom-right-radius: 0;
+    border-bottom-color: transparent;
+}
+
+.faq.active .faq-content {
+    max-height: 200px;
+    padding: 0 20px 20px 20px;
+}
+
+.faq.active .icon { transform: rotate(45deg); }
+
+.dark-footer-section {
+    background: #131b2b;
+    color: #fff;
+    position: relative;
+}
+
+.dark-footer-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 30% 30%,rgba(0,102,255,.08),transparent 45%),
+        radial-gradient(circle at 80% 70%,rgba(0,102,255,.07),transparent 40%);
+    z-index: 0;
+}
+
+.container1 {
+    max-width: 1300px;
+    margin: auto;
+    padding: 100px 40px 40px; 
+    position: relative;
+    z-index: 1;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 40vh; 
+}
+
+.left h1 {
+    font-size: 55px;
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: 30px;
+}
+
+.left p {
+    font-size: 22px;
+    color: #d6d6d6;
+    margin-bottom: 30px;
+}
+
+.launch-btn {
+    background: #1763ff;
+    color: white;
+    text-decoration: none;
+    padding: 20px 45px;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    transition: .3s;
+    display: inline-block;
+}
+
+.launch-btn:hover {
+    background: #0f54ea;
+    transform: translateY(-3px);
+}
+
+footer {
+    margin-top: 80px;
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+}
+
+.logo-box {
+    background: #1763ff;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.logo-text {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.copy {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #ddd;
+}
+
+.social {
+    display: flex;
+    gap: 25px;
+    font-size: 30px;
+}
+
+.social a {
+    color: white;
+    transition: .3s;
+}
+
+.social a:hover {
+    color: #1763ff;
+    transform: translateY(-3px);
+}
+
+.links {
+    margin-top: 20px;
+    display: flex;
+    gap: 25px;
+    justify-content: flex-end;
+}
+
+.links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.links a:hover { color: #1763ff; }
+
+
+@media(max-width: 900px){
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+    .left h1 { font-size: 35px; }
+    .launch-btn { font-size: 18px; padding: 15px 30px; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .title { font-size: 32px; }
+    .box h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body class="bg-gradient">
+
+<nav class="border-b border-gray-100 bg-white sticky top-0 z-40">
+  <div class="container-x py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl font-extrabold tracking-tight text-dark">BTSE</span>
+      <span class="text-xs font-medium text-gray-400 mt-2">Enterprise</span>
+    </div>
+    
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+      <div class="relative" id="solutionsNav">
+        <button id="solutionsBtn" class="flex items-center gap-1.5 hover:text-dark transition py-2 trigger-btn">
+          Solutions <i class="fas fa-chevron-down text-[10px] mt-0.5 text-gray-400"></i>
+        </button>
+        <ul class="custom-dropdown nav-dropdown" id="solutionsMenu">
+          <li class="dropdown-item"><a href="exchange.html" class="block w-full text-gray-700">Exchange</a></li>
+          <li class="dropdown-item"><a href="broker.html" class="block w-full text-gray-700">Broker</a></li>
+          <li class="dropdown-item"><a href="payments.html" class="block w-full text-gray-700">Payments</a></li>
+          <li class="dropdown-item"><a href="cards.html" class="block w-full text-gray-700">Cards</a></li>
+          <li class="dropdown-item"><a href="wallet.html" class="block w-full text-gray-700">Wallet</a></li>
+        </ul>
+      </div>
+      <a href="#" class="hover:text-dark transition">Products</a>
+      <a href="#" class="hover:text-dark transition">Resources</a>
+      <a href="#" class="hover:text-dark transition">Company</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button class="text-sm font-medium text-gray-600 hover:text-dark">Sign in</button>
+      <button class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-black transition">Contact Sales</button>
+    </div>
+  </div>
+</nav>
+
+
+<main class="container-x py-16 lg:py-24" id="top">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    
+    <div class="anim-fade-up delay-200 order-2 lg:order-1 bg-white border border-gray-100 p-8 lg:p-10 rounded-xl shadow-sm">
+      <h2 class="text-2xl font-bold mb-2 text-dark">Request a demo</h2>
+      <p class="text-muted mb-6 text-sm">Tell us about your project and our team will get back to you within 24 hours.</p>
+      
+      <form id="demoForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">First name</label>
+            <input type="text" class="input-field" placeholder="John" required>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Last name</label>
+            <input type="text" class="input-field" placeholder="Doe" required>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Work email</label>
+          <input type="email" class="input-field" placeholder="john@company.com" required>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Telegram ID</label>
+          <input type="text" class="input-field" placeholder="@username" required>
+        </div>
+        
+        <div class="relative">
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">What are you looking for?</label>
+          <div class="input-field flex justify-between items-center cursor-pointer hover:border-gray-400 trigger-btn" id="selectTrigger">
+            <span id="selectLabel" class="text-gray-400">Select one</span>
+            <i class="fas fa-chevron-down text-xs text-gray-400"></i>
+          </div>
+          <div class="custom-dropdown" id="selectMenu" style="list-style: none;">
+            <div class="dropdown-item" data-value="Exchange">Exchange</div>
+            <div class="dropdown-item" data-value="Wallet">Wallet</div>
+            <div class="dropdown-item" data-value="Cards">Cards</div>
+            <div class="dropdown-item" data-value="Broker API">Broker API</div>
+            <div class="dropdown-item" data-value="Crypto Payment">Crypto Payment</div>
+            <div class="dropdown-item" data-value="Custom Solutions">Custom Solutions</div>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-gray-900 text-white py-3 rounded-md font-semibold hover:bg-black transition mt-2 tracking-wide">
+          Send Request
+        </button>
+      </form>
+    </div>
+
+    <div class="anim-fade-up delay-400 order-1 lg:order-2">
+      <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-6 text-dark">
+        Launch Your Digital Asset Business with Secure & Scalable Infrastructure
+      </h1>
+      
+      <div class="flex flex-col md:flex-row gap-6 md:gap-8 mt-12">
+        <div class="stat-card flex-1">
+          <div class="text-3xl lg:text-4xl font-extrabold text-dark mb-1" data-target="100" data-suffix="+">0+</div>
+          <div class="text-sm text-muted font-medium">Platforms Served</div>
+        </div>
+        <div class="stat-card flex-1">
+          <div class="text-3xl lg:text-4xl font-extrabold text-dark mb-1" data-target="100" data-prefix="$" data-suffix="B+">$0B+</div>
+          <div class="text-sm text-muted font-medium">Transacted to date</div>
+        </div>
+        <div class="stat-card flex-1">
+          <div class="text-3xl lg:text-4xl font-extrabold text-dark mb-1" data-target="400" data-suffix="+">0+</div>
+          <div class="text-sm text-muted font-medium">Markets</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<div class="modal-overlay" id="modal">
+  <div class="modal-content">
+    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-5">
+      <i class="fas fa-check text-green-600 text-2xl"></i>
+    </div>
+    <h3 class="text-xl font-bold mb-2 text-dark">Thank you</h3>
+    <p class="text-muted mb-6">We've received your request and will be in touch shortly.</p>
+    <button onclick="closeModal()" class="w-full bg-gray-900 text-white py-3 rounded-md font-semibold hover:bg-black transition">Close</button>
+  </div>
+</div>
+
+
+<div class="container">
+  <h1 class="title">Digital Asset Solutions</h1>
+  <div class="cards">
+    <div class="card large">
+      <img src="https://framerusercontent.com/images/Wnyid2Lxp3XZTwdkY0kF1pRqUk.svg" alt="?">
+      <h2>Exchange</h2>
+      <p>Spot and futures trading platform, equipped with liquidity and accessible from web and app interfaces.</p>
+    </div>
+    <div class="card large">
+
+      <div style="width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+       <img src="Screenshot_2026-07-18_095014-removebg-preview.png" alt="?">
+      </div>
+    
+      <h2>Broker API</h2>
+      <p>Offer spot and futures trading with turn-key liquidity on your platform integrated via API.</p>
+    </div>
+    <div class="card small">
+      <img src="https://framerusercontent.com/images/Qy7iJ21cqiYDEoZd1S3OQ3PlY.svg?width=241&height=247" alt="?">
+      <h2>Digital Asset Payments</h2>
+      <p>Accept digital asset payments with ease on your existing website or platform.</p>
+    </div>
+    <div class="card small">
+      <img src="https://framerusercontent.com/images/rIwWd0HZ7MaPJ7jj8kdYwlJLIwE.svg" alt="?">
+      <h2>Cards</h2>
+      <p>Issue cards for your users to spend their digital assets like cash.</p>
+    </div>
+    <div class="card small">
+      <img src="https://framerusercontent.com/images/WzOMgGPI6UmfrGVQ83Co4Krv32A.svg" alt="?">
+      <h2>Wallet</h2>
+      <p>Provide secure and reliable digital asset storage and management for your users.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="box">
+  <h1>Everything you need to know</h1>
+  <div class="faq">
+    <button class="faq-btn">
+      <span>Will BTSE Enterprise Solutions help me run my digital asset business?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>BTSE Enterprise Solutions will manage your tech infrastructure, custody, and exchange operations so you can focus on user acquisition and growing your business.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="faq-btn">
+      <span>Are my platform’s assets safe with BTSE Enterprise Solutions?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>BTSE Enterprise Solutions is built on Fireblocks Custody Solutions, a leader in securing digital assets. We can segregate your assets while still accessing BTSE’s Market Liquidity.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="faq-btn">
+      <span>Will BTSE Enterprise Solutions provide any guidance beyond the technology?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>BTSE Enterprise Solutions is more than a simple SaaS provider. We offer guidance and expertise in exchange operations, regulations and marketing.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="faq-btn">
+      <span>Does BTSE Enterprise Solutions provide KYC features for registered users?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>Yes, we support Sumsub and Onfido natively and can integrate any other KYC solution you require.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="faq-btn">
+      <span>Can BTSE Enterprise Solutions integrate with my existing platform?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>Yes. Our platform is flexible and can integrate with your existing systems using secure APIs.</p>
+    </div>
+  </div>
+
+  <div class="faq">
+    <button class="faq-btn">
+      <span>How do I get started with BTSE Enterprise Solutions?</span>
+      <span class="icon">+</span>
+    </button>
+    <div class="faq-content">
+      <p>Contact our team and we will guide you through onboarding, integration and deployment.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="dark-footer-section">
+  <div class="container1">
+    <section class="hero">
+      <div class="left">
+        <h1>See how BTSE Solutions<br>can transform your<br>business.</h1>
+        <p>One simple step is all it takes to launch your digital asset business.</p>
+        <a href="#top" class="launch-btn">Launch Today</a>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <a href="#top" class="logo">
+          <div class="logo-box">BTSE</div>
+          <div class="logo-text">Enterprise<br>Solutions</div>
+        </a>
+        <div class="copy">
+          Copyright © 2025 btse.com<br>
+          All rights reserved.
+        </div>
+      </div>
+
+      <div>
+        <div class="social">
+          <a href="https://www.instagram.com/lixxie08_pg?igsh=MTZkdHAyMmZ6eXNrag==/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/lixxie08_pg?igsh=MTZkdHAyMmZ6eXNrag==/" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        </div>
+        <div class="links">
+          <a href="#">Privacy policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  
+  const solutionsBtn = document.getElementById('solutionsBtn');
+  const solutionsMenu = document.getElementById('solutionsMenu');
+  const solutionsNav = document.getElementById('solutionsNav');
+  
+  solutionsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    solutionsMenu.classList.toggle('open');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!solutionsNav.contains(e.target)) {
+      solutionsMenu.classList.remove('open');
+    }
+  });
+
+  solutionsMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      solutionsMenu.classList.remove('open');
+    });
+  });
+
+ 
+  const selectTrigger = document.getElementById('selectTrigger');
+  const selectMenu = document.getElementById('selectMenu');
+  const selectLabel = document.getElementById('selectLabel');
+  
+  selectTrigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    selectMenu.classList.toggle('open');
+  });
+  
+  document.querySelectorAll('#selectMenu .dropdown-item').forEach(item => {
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (item.dataset.value) {
+        selectLabel.textContent = item.dataset.value;
+        selectLabel.classList.remove('text-gray-400');
+        selectLabel.classList.add('text-dark');
+        selectMenu.classList.remove('open');
+      }
+    });
+  });
+  
+  document.addEventListener('click', (e) => {
+    if (!selectTrigger.contains(e.target) && !selectMenu.contains(e.target)) {
+      selectMenu.classList.remove('open');
+    }
+  });
+
+  const form = document.getElementById('demoForm');
+  const modal = document.getElementById('modal');
+  
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    modal.classList.add('open');
+    form.reset();
+    selectLabel.textContent = 'Select one';
+    selectLabel.classList.add('text-gray-400');
+    selectLabel.classList.remove('text-dark');
+  });
+  
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+  
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    const duration = 1500;
+    const start = performance.now();
+
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(target * eased);
+      el.textContent = prefix + value + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  setTimeout(() => {
+    document.querySelectorAll('[data-target]').forEach(el => {
+      animateCounter(el);
+    });
+  }, 600);
+
+
+  const faqs = document.querySelectorAll(".faq");
+
+  faqs.forEach(faq => {
+    const btn = faq.querySelector(".faq-btn");
+
+    btn.addEventListener("click", () => {
+      faqs.forEach(item => {
+        if (item !== faq) {
+          item.classList.remove("active");
+        }
+      });
+      faq.classList.toggle("active");
+    });
+  });
+</script>
+
+</body>
+</html>

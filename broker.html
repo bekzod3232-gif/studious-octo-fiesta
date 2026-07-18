@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BTSE Enterprise Solutions</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: #333333;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 0;
+        }
+
+        
+        .feature-block {
+            display: flex;
+            align-items: center;
+            margin-bottom: 150px; 
+        }
+
+        .feature-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+       
+        .image-column {
+            flex: 1;
+            padding: 0 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-column img {
+            max-width: 100%;
+            height: auto;
+        }
+
+
+        .text-column {
+            flex: 1;
+            padding: 0 50px; 
+        }
+
+        .feature-block h2 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+       
+        .feature-block p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #666666;
+            margin: 0;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        .apps-section {
+            background-color: #f3f8fc; 
+            border-radius: 16px;
+            width: 90%; 
+            max-width: 1100px;
+            margin: 0 auto 100px auto; 
+            padding: 50px 40px 60px 40px;
+            text-align: center;
+        }
+
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 40px;
+            margin-top: 0;
+        }
+
+       
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        
+        .app-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 30px 24px 40px 24px;
+            text-align: left;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+        }
+
+       
+        .card-image-wrapper {
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .card-image-wrapper img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+       
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+            margin-top: 0;
+        }
+
+        
+        .card-description {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #475569; 
+            margin: 0;
+        }
+
+        
+        @media (max-width: 900px) {
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .apps-section {
+                padding: 30px 20px;
+            }
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 30px;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .feature-block {
+                flex-direction: column;
+                margin-bottom: 80px;
+            }
+            .feature-block.reverse {
+                flex-direction: column;
+            }
+        }
+
+        /* 2-XATO TO'G'RILANDI: Bu yerga body emas, .steps-section uchun stil yozilishi kerak edi */
+        .steps-section {
+            background-color: #0d1624; 
+            color: #ffffff;
+            margin: 40px auto;
+            border-radius: 16px;
+            padding: 60px 20px;
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        .steps-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+       
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+      
+        .step-card {
+            background-color: #202835;
+            border-radius: 16px;
+            padding: 32px 28px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            min-height: 160px;
+        }
+
+    
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+    
+        .step-number {
+            background-color: #ffffff;
+            color: #202835;
+            font-weight: 700;
+            font-size: 14px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        
+        .step-card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+       
+        .step-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #b9c2cc; 
+            margin: 0;
+        }
+
+        
+        @media (max-width: 968px) {
+            .steps-grid {
+                grid-template-columns: 1fr; 
+                gap: 16px;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .steps-title {
+                font-size: 28px;
+                margin-bottom: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+
+    <nav class="w-full bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto flex items-center justify-between py-6 px-6">
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="bg-blue-600 hover:bg-blue-700 transition text-white font-bold text-xl w-12 h-12 flex items-center justify-center rounded cursor-pointer">
+                    BTSE
+                </a>
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 leading-6">Enterprise</h2>
+                    <h2 class="text-2xl font-bold text-gray-900">Solutions</h2>
+                </div>
+            </div>
+
+            <ul class="flex items-center gap-10 font-semibold text-gray-800">
+                <li class="relative">
+                    <button id="solutionsBtn" class="flex items-center gap-1 hover:text-blue-600 transition">
+                        Solutions
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                
+                    <ul id="solutionsMenu" class="hidden absolute left-0 mt-4 w-56 bg-white rounded-xl shadow-xl border border-gray-100 py-2">
+                        <li class="hover:bg-gray-50"><a href="exchange.html" class="block px-5 py-3 hover:text-blue-600">Exchange</a></li>
+                        <li class="hover:bg-gray-50"><a href="broker.html" class="block px-5 py-3 hover:text-blue-600">Broker</a></li>
+                        <li class="hover:bg-gray-50"><a href="payments.html" class="block px-5 py-3 hover:text-blue-600">Payments</a></li>
+                        <li class="hover:bg-gray-50"><a href="cards.html" class="block px-5 py-3 hover:text-blue-600">Cards</a></li>
+                        <li class="hover:bg-gray-50"><a href="wallet.html" class="block px-5 py-3 hover:text-blue-600">Wallet</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="hover:text-blue-600">About Us</a></li>
+                <li><a href="#" class="hover:text-blue-600">Blog</a></li>
+                <li><a href="#" class="hover:text-blue-600">FAQ</a></li>
+            </ul>
+
+            <a href="#" class="open-modal-btn border-2 border-blue-600 text-blue-600 px-7 py-3 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition">
+                Request a Demo
+            </a>
+        </div>
+    </nav>
+
+
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <div class="grid lg:grid-cols-2 items-center gap-20">
+            <div>
+                <h1 class="text-6xl font-bold leading-tight text-gray-900">
+                    Ensure Strong Liquidity with BTSE's Broker API Solution
+                </h1>
+                <p class="text-gray-600 text-xl mt-8 leading-8">
+                    Deep liquidity for spot and futures trading across 250+ cryptocurrencies. Ultra-low latency, enterprise-grade security.
+                </p>
+                <button class="open-modal-btn mt-10 bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl text-xl font-semibold">
+                    Request a Demo
+                </button>
+            </div>
+            <div>
+                <img src="Screenshot_2026-07-18_142405-removebg-preview.png" class="w-full" alt="?">
+            </div>
+        </div>
+    </section>
+
+    
+    <div id="demoModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div id="formPart" class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Request a demo</h3>
+            <form id="demoForm" class="space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                        <input type="text" placeholder="Jane" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                        <input type="text" placeholder="Doe" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Telegram ID</label>
+                    <input type="text" placeholder="@username" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Work Email</label>
+                    <input type="email" placeholder="jane@company.com" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-600 focus:outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                    <textarea rows="3" placeholder="How can we help you?" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-blue-600 focus:outline-none transition"></textarea>
+                </div>
+                <div class="flex items-start gap-2">
+                    <input type="checkbox" id="marketing" class="mt-1 w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                    <label for="marketing" class="text-sm text-gray-600">I agree to receive future marketing communications from BTSE.</label>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition mt-2">
+                    Send Request
+                </button>
+            </form>
+        </div>
+
+        <div id="successPart" class="hidden bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 flex flex-col items-center text-center">
+            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mb-6">
+                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-3xl font-bold text-gray-900 mb-3">Thank you!</h3>
+            <p class="text-gray-600 mb-8">We've received your request and will be in touch shortly.</p>
+            <button id="closeSuccessBtn" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="feature-block">
+            <div class="image-column">
+                <img src="Screenshot_2026-07-18_144503-removebg-preview.png" alt="?">
+            </div>
+            <div class="text-column">
+                <h2>Reduce Slippage with Deep Liquidity</h2>
+                <p>Enable access to deep liquidity and orderbooks with minimal slippage. Proven track record of handling trades for millions of users worldwide.</p>
+            </div>
+        </div>
+
+        <div class="feature-block reverse">
+            <div class="image-column">
+                <img src="Screenshot_2026-07-18_144654-removebg-preview.png" alt="?">
+            </div>
+            <div class="text-column">
+                <h2>Integrate Quickly with Existing Platforms</h2>
+                <p>Whether you're an FX exchange looking to offer spot crypto trading for the first time, or a spot exchange looking to add futures trading, we can get you up and running within just a few days.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="apps-section">
+        <h2 class="section-title">Create killer trading apps of all kinds</h2>
+        <div class="cards-grid">
+            <div class="app-card">
+                <div class="card-image-wrapper">
+                    <img src="Screenshot_2026-07-18_145201-removebg-preview.png" alt="?">
+                </div>
+                <h3 class="card-title">Telegram Trading Bots</h3>
+                <p class="card-description">Enable quick access to trading pairs in Telegram, enabling you to quickly grow your community.</p>
+            </div>
+            <div class="app-card">
+                <div class="card-image-wrapper">
+                    <img src="Screenshot_2026-07-18_145529-removebg-preview.png" alt="?">
+                </div>
+                <h3 class="card-title">Social Trading Apps</h3>
+                <p class="card-description">Make crypto trading more social by pitting friends against each other.</p>
+            </div>
+            <div class="app-card">
+                <div class="card-image-wrapper">
+                    <img src="Screenshot_2026-07-18_145633-removebg-preview.png" alt="?">
+                </div>
+                <h3 class="card-title">CEX/DEX Hybrid Platforms</h3>
+                <p class="card-description">Offer institutional-grade liquidity to DeFi protocols; build cross-chain arbitrage tools.</p>
+            </div>
+        </div>
+    </div>
+    
+    <section class="steps-section">
+        <h2 class="steps-title">How to Get Started</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h3 class="step-card-title">Set Up Your Account</h3>
+                </div>
+                <p class="step-description">Register for a BTSE Broker Account and generate API keys to use.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h3 class="step-card-title">Test in Sandbox</h3>
+                </div>
+                <p class="step-description">Simulate trades without real funds and validate your integration.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h3 class="step-card-title">Go Live</h3>
+                </div>
+                <p class="step-description">Deploy your application and monitor performance via BTSE's dashboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const btn = document.getElementById("solutionsBtn");
+        const menu = document.getElementById("solutionsMenu");
+
+        btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            menu.classList.toggle("hidden");
+        });
+
+        document.addEventListener("click", function () {
+            menu.classList.add("hidden");
+        });
+
+        const demoModal = document.getElementById("demoModal");
+        const formPart = document.getElementById("formPart");
+        const successPart = document.getElementById("successPart");
+        const demoForm = document.getElementById("demoForm");
+        const closeSuccessBtn = document.getElementById("closeSuccessBtn");
+        const openModalBtns = document.querySelectorAll(".open-modal-btn");
+
+        openModalBtns.forEach(button => {
+            button.addEventListener("click", function(e) {
+                e.preventDefault();
+                formPart.classList.remove("hidden");
+                successPart.classList.add("hidden");
+                demoModal.classList.remove("hidden");
+            });
+        });
+
+        demoForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            formPart.classList.add("hidden");
+            successPart.classList.remove("hidden");
+        });
+
+        closeSuccessBtn.addEventListener("click", function() {
+            demoModal.classList.add("hidden");
+        });
+
+        demoModal.addEventListener("click", function(e) {
+            if (e.target === demoModal) {
+                demoModal.classList.add("hidden");
+            }
+        });
+    </script>
+
+</body>
+</html>
